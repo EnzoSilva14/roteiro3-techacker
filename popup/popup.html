@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Privacy Guard</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+
+  <header>
+    <span class="logo">🛡️ Privacy Guard</span>
+    <span id="currentUrl" class="url-label">—</span>
+  </header>
+
+  <!-- Privacy Score ─────────────────────────────────────── -->
+  <div class="score-wrapper">
+    <div class="score-ring" id="scoreRing">
+      <span id="scoreValue">—</span>
+      <span class="score-grade" id="scoreGrade"></span>
+    </div>
+    <div class="score-meta">
+      <div class="score-label" id="scoreLabel">Calculando…</div>
+      <ul class="score-deductions" id="scoreDeductions"></ul>
+    </div>
+  </div>
+
+  <!-- Quick stats ───────────────────────────────────────── -->
+  <div class="stats-bar">
+    <div class="stat">
+      <span class="stat-n" id="st-tp">0</span>
+      <span class="stat-l">3ª Parte</span>
+    </div>
+    <div class="stat">
+      <span class="stat-n" id="st-tr">0</span>
+      <span class="stat-l">Rastreadores</span>
+    </div>
+    <div class="stat">
+      <span class="stat-n" id="st-ck">0</span>
+      <span class="stat-l">Cookies</span>
+    </div>
+    <div class="stat">
+      <span class="stat-n" id="st-fp">0</span>
+      <span class="stat-l">Fingerprint</span>
+    </div>
+    <div class="stat">
+      <span class="stat-n" id="st-hj">0</span>
+      <span class="stat-l">Hijacking</span>
+    </div>
+  </div>
+
+  <!-- Tab bar ───────────────────────────────────────────── -->
+  <div class="tabbar">
+    <button class="tab active" data-tab="third-party">Terceiros</button>
+    <button class="tab" data-tab="cookies">Cookies</button>
+    <button class="tab" data-tab="storage">Storage</button>
+    <button class="tab" data-tab="fingerprint">Fingerprint</button>
+    <button class="tab" data-tab="hijacking">Hijacking</button>
+  </div>
+
+  <!-- ── Tab: Terceiros ──────────────────────────────────── -->
+  <div class="panel active" id="panel-third-party">
+    <p class="hint">Domínios externos contactados nesta página, por tipo de recurso.</p>
+    <div id="tpList" class="item-list"><em class="empty">Nenhuma conexão externa detectada.</em></div>
+  </div>
+
+  <!-- ── Tab: Cookies ────────────────────────────────────── -->
+  <div class="panel" id="panel-cookies">
+    <div id="supercookieBox" class="alert hidden"></div>
+    <div id="cookieSyncBox" class="alert hidden"></div>
+    <p class="hint">
+      <span class="badge fp">1ª parte</span>
+      <span class="badge tp">3ª parte</span>
+      <span class="badge se">sessão</span>
+      <span class="badge pe">persist.</span>
+    </p>
+    <div id="cookieList" class="item-list"><em class="empty">Nenhum cookie detectado.</em></div>
+  </div>
+
+  <!-- ── Tab: Storage ────────────────────────────────────── -->
+  <div class="panel" id="panel-storage">
+
+    <div class="storage-section">
+      <h4>localStorage <span class="count" id="lsCount">0</span></h4>
+      <div id="lsList" class="item-list compact"><em class="empty">Vazio</em></div>
+    </div>
+
+    <div class="storage-section">
+      <h4>sessionStorage <span class="count" id="ssCount">0</span></h4>
+      <div id="ssList" class="item-list compact"><em class="empty">Vazio</em></div>
+    </div>
+
+    <div class="storage-section">
+      <h4>IndexedDB <span class="count" id="idbCount">0</span></h4>
+      <div id="idbList" class="item-list compact"><em class="empty">Nenhum banco detectado</em></div>
+    </div>
+
+  </div>
+
+  <!-- ── Tab: Fingerprinting ─────────────────────────────── -->
+  <div class="panel" id="panel-fingerprint">
+    <p class="hint">Monitoramento de APIs usadas para identificar seu navegador de forma única.</p>
+    <div class="fp-grid">
+
+      <div class="fp-card" id="fpCanvas">
+        <div class="fp-icon">🖼️</div>
+        <div class="fp-title">Canvas API</div>
+        <div class="fp-apis">toDataURL · getImageData</div>
+        <div class="fp-badge neutral" id="fpCanvasBadge">Não detectado</div>
+        <div class="fp-methods" id="fpCanvasMethods"></div>
+      </div>
+
+      <div class="fp-card" id="fpWebGL">
+        <div class="fp-icon">🎮</div>
+        <div class="fp-title">WebGL API</div>
+        <div class="fp-apis">getParameter · debug_renderer_info</div>
+        <div class="fp-badge neutral" id="fpWebGLBadge">Não detectado</div>
+        <div class="fp-methods" id="fpWebGLMethods"></div>
+      </div>
+
+      <div class="fp-card" id="fpAudio">
+        <div class="fp-icon">🔊</div>
+        <div class="fp-title">AudioContext</div>
+        <div class="fp-apis">createOscillator · createDynamicsCompressor</div>
+        <div class="fp-badge neutral" id="fpAudioBadge">Não detectado</div>
+        <div class="fp-methods" id="fpAudioMethods"></div>
+      </div>
+
+    </div>
+    <div class="info-box">
+      <strong>ℹ️</strong> Fingerprinting explora diferenças de hardware/software para criar um
+      identificador persistente que sobrevive à limpeza de cookies.
+    </div>
+  </div>
+
+  <!-- ── Tab: Hijacking ──────────────────────────────────── -->
+  <div class="panel" id="panel-hijacking">
+    <p class="hint">Scripts suspeitos, iframes ocultos e redirecionamentos não autorizados.</p>
+    <div id="hijackList" class="item-list"><em class="empty">✅ Nenhuma ameaça detectada.</em></div>
+
+    <div class="storage-section" style="margin-top:10px">
+      <h4>Redirecionamentos externos <span class="count" id="redirCount">0</span></h4>
+      <div id="redirList" class="item-list compact"><em class="empty">Nenhum</em></div>
+    </div>
+  </div>
+
+  <!-- Footer ────────────────────────────────────────────── -->
+  <footer>
+    <button id="btnRefresh">↻ Atualizar</button>
+    <span id="lastUpdate"></span>
+  </footer>
+
+  <script src="popup.js"></script>
+</body>
+</html>

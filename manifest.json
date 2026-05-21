@@ -1,0 +1,43 @@
+{
+  "manifest_version": 2,
+  "name": "Privacy Guard",
+  "version": "1.0.0",
+  "description": "Detecta e apresenta ameaças à privacidade e rastreamento na navegação web.",
+  "author": "TECHACKER - Insper",
+  "permissions": [
+    "webRequest",
+    "webNavigation",
+    "cookies",
+    "storage",
+    "tabs",
+    "activeTab",
+    "<all_urls>"
+  ],
+  "background": {
+    "scripts": ["background/background.js"],
+    "persistent": true
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content/content.js"],
+      "run_at": "document_start",
+      "all_frames": false
+    }
+  ],
+  "browser_action": {
+    "default_popup": "popup/popup.html",
+    "default_icon": "icons/icon.svg",
+    "default_title": "Privacy Guard"
+  },
+  "icons": {
+    "48": "icons/icon.svg",
+    "96": "icons/icon.svg"
+  },
+  "web_accessible_resources": [
+    "content/injected.js"
+  ],
+  "data_collection_permissions": {
+    "collects_data": false
+  }
+}
