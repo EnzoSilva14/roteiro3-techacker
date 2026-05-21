@@ -36,8 +36,5 @@
   },
   "web_accessible_resources": [
     "content/injected.js"
-  ],
-  "data_collection_permissions": {
-    "collects_data": false
-  }
+  ]
 }
